@@ -1,0 +1,687 @@
+/*
+VOICE: an evacuation plan, calm and unmistakable; tells you the number and the way out.
+IDEA: a building's exit signage and hazard tape, applied to a crypto portfolio.
+PICTURE: an illuminated green exit sign carrying the exit value; "air" striped like hazard tape.
+COLOUR and TYPE: cool concrete wall, safety green, alarm red, hazard yellow; Overpass (highway-sign lettering).
+LAYOUT: one column; lookup, the sign, then a ledger of bags; details slide in as a side panel.
+*/
+:root {
+  --wall: #edefea;
+  --panel: #ffffff;
+  --ink: #14201a;
+  --steel: #5f6b63;
+  --rule: #cfd5cd;
+  --safe: #0a8a4a;
+  --safe-ink: #076b39;
+  --alarm: #d4251c;
+  --hazard: #f0b323;
+  --radius: 10px;
+  color-scheme: light;
+  font-family: "Overpass", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--wall);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+:focus-visible {
+  outline: 3px solid var(--hazard);
+  outline-offset: 2px;
+}
+a {
+  color: var(--safe-ink);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.muted {
+  color: var(--steel);
+}
+
+/* Header */
+.top {
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+}
+.top-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.wallet-adapter-button {
+  font-family: inherit !important;
+  background: var(--ink) !important;
+  border-radius: 999px !important;
+  height: 42px !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  padding: 0 18px !important;
+}
+.wallet-adapter-button:not([disabled]):hover {
+  background: #2a3a31 !important;
+}
+
+/* Hero and lookup */
+.hero {
+  padding: 64px 0 28px;
+  max-width: 760px;
+}
+.hero.is-compact {
+  padding: 28px 0 8px;
+}
+.hero h1 {
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.lede {
+  font-size: 19px;
+  color: var(--steel);
+  margin: 0 0 28px;
+  max-width: 60ch;
+}
+.lookup {
+  display: flex;
+  gap: 10px;
+}
+.lookup input {
+  flex: 1 1 auto;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 16px;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+}
+.lookup input:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+.btn {
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 800;
+  padding: 0 20px;
+  height: 52px;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-go {
+  background: var(--safe);
+  color: #fff;
+}
+.btn-go:hover:not(:disabled) {
+  background: var(--safe-ink);
+}
+.btn-quiet {
+  background: transparent;
+  border: 2px solid var(--rule);
+  color: var(--ink);
+  height: 44px;
+  font-weight: 700;
+}
+.btn-quiet:hover {
+  border-color: var(--ink);
+}
+.alt {
+  margin: 14px 0 0;
+  color: var(--steel);
+}
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--safe-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.err {
+  color: var(--alarm);
+  font-weight: 600;
+  margin: 12px 0 0;
+}
+.loading {
+  color: var(--steel);
+  padding: 32px 0;
+}
+.sample-note {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--hazard);
+  background: #fff8e3;
+  font-size: 15px;
+}
+
+/* The exit sign */
+.sign-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 20px 0 40px;
+}
+.sign {
+  background: var(--safe);
+  color: #fff;
+  border-radius: 14px;
+  padding: 28px 32px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 0 0 6px rgb(10 138 74 / 0.12), 0 18px 40px -18px rgb(10 138 74 / 0.7);
+}
+.sign-icon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.sign-label {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  opacity: 0.9;
+}
+.sign-num {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.sign-sub {
+  margin: 8px 0 0;
+  opacity: 0.9;
+}
+.screen {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--rule);
+}
+.screen-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.screen-row strong {
+  font-weight: 800;
+}
+.screen-row.air {
+  color: var(--alarm);
+}
+
+/* Bars: green is real exit value, hazard tape is air */
+.bar {
+  display: flex;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--rule);
+}
+.bar-lg {
+  height: 22px;
+  margin-top: 12px;
+}
+.bar-exit {
+  background: var(--safe);
+}
+.bar-air {
+  background: repeating-linear-gradient(-45deg, var(--hazard) 0 7px, var(--ink) 7px 14px);
+}
+
+/* Bag ledger */
+.report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.report-head h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.bags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+.bag {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.4fr) minmax(130px, 1fr) minmax(120px, 1.3fr) 74px 104px minmax(110px, 0.9fr);
+  gap: 18px;
+  align-items: center;
+  text-align: left;
+  padding: 16px 12px 16px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-left: 5px solid transparent;
+}
+.bag:hover {
+  background: var(--panel);
+}
+.bag.is-alarm {
+  border-left-color: var(--alarm);
+}
+.bag.is-hazard {
+  border-left-color: var(--hazard);
+}
+.bag.is-calm {
+  border-left-color: var(--safe);
+}
+.tok {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tok img,
+.tok-ph {
+  border-radius: 50%;
+  flex: none;
+}
+.tok-ph {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--rule);
+  font-weight: 800;
+}
+.tok-txt,
+.vals,
+.haircut,
+.time {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.tok-txt strong {
+  font-size: 17px;
+}
+.tok-txt .muted,
+.vals .muted,
+.haircut .muted,
+.time .muted {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.val-exit {
+  font-weight: 800;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.haircut strong,
+.time strong {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.is-alarm .haircut strong {
+  color: var(--alarm);
+}
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.chip {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip-alarm {
+  background: var(--alarm);
+  color: #fff;
+}
+.chip-hazard {
+  background: var(--hazard);
+  color: var(--ink);
+}
+.chip-calm {
+  background: #dcefe3;
+  color: var(--safe-ink);
+}
+.empty,
+.footnote {
+  color: var(--steel);
+}
+.footnote {
+  font-size: 14px;
+  margin: 16px 0 48px;
+  max-width: 80ch;
+}
+
+/* Detail panel */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(20 32 26 / 0.45);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 20;
+}
+.panel {
+  width: min(480px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--panel);
+  padding: 24px 28px 32px;
+  outline: none;
+  animation: slide 180ms ease-out;
+}
+@keyframes slide {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.panel h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.panel-head p {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid var(--rule);
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  flex: none;
+}
+.facts {
+  margin: 20px 0 0;
+}
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+}
+.fact dt {
+  color: var(--steel);
+}
+.fact dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.fact.is-strong dd {
+  font-size: 20px;
+  color: var(--safe-ink);
+  font-weight: 900;
+}
+.fact.is-alarm dd {
+  color: var(--alarm);
+}
+.check {
+  font-size: 14px;
+  color: var(--steel);
+  background: var(--wall);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+}
+.route,
+.risks {
+  margin-top: 24px;
+}
+.route h3,
+.risks h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.route p {
+  margin: 0 0 10px;
+}
+.steps {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+.steps li {
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.fine {
+  font-size: 13px;
+  color: var(--steel);
+}
+.risks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.risks li {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.risk-alarm {
+  background: #fbe3e1;
+  border-left: 4px solid var(--alarm);
+}
+.risk-hazard {
+  background: #fff3d1;
+  border-left: 4px solid var(--hazard);
+}
+.actions {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.actions .btn-go {
+  width: 100%;
+}
+.links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.links .btn {
+  flex: 1;
+}
+
+/* Footer and toast */
+.foot {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  padding-bottom: 40px;
+  font-size: 14px;
+  color: var(--steel);
+}
+.foot p {
+  max-width: 80ch;
+  margin: 0;
+}
+.toast-zone {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 40;
+}
+.toast {
+  pointer-events: auto;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  max-width: min(560px, calc(100% - 32px));
+}
+.toast a {
+  color: #9fe2bd;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .sign-wrap {
+    grid-template-columns: 1fr;
+  }
+  .bag {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "tok haircut time"
+      "vals vals vals"
+      "bar bar bar"
+      "flags flags flags";
+    gap: 8px 16px;
+  }
+  .bag .tok {
+    grid-area: tok;
+  }
+  .bag .vals {
+    grid-area: vals;
+    flex-direction: row;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .bag .bar {
+    grid-area: bar;
+  }
+  .bag .haircut {
+    grid-area: haircut;
+    text-align: right;
+  }
+  .bag .time {
+    grid-area: time;
+    text-align: right;
+  }
+  .bag .flags {
+    grid-area: flags;
+    justify-content: flex-start;
+  }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  .hero {
+    padding-top: 36px;
+  }
+  .lede {
+    font-size: 17px;
+  }
+  .lookup {
+    flex-direction: column;
+  }
+  .lookup input {
+    flex: none;
+  }
+  .sign {
+    padding: 22px;
+    gap: 16px;
+  }
+  .sign-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .screen {
+    padding: 18px 20px;
+  }
+  .screen-row {
+    font-size: 16px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .wallet-adapter-button {
+    padding: 0 12px !important;
+    font-size: 14px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

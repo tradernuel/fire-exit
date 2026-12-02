@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "pathPattern": "/exit/*", "apiPath": "/api/actions/exit?mint=*" },
+    { "pathPattern": "/api/actions/**", "apiPath": "/api/actions/**" }
+  ]
+}
