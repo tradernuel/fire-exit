@@ -80,6 +80,8 @@ export default function BagDetail({ bag, canSell, onClose, notify }) {
               said {usd(bag.modelUsd, { exact: true })}, Jupiter pays {usd(bag.quotedUsd, { exact: true })} ({bag.modelGapPct >= 0 ? "+" : ""}
               {pct(bag.modelGapPct, 1)}).
             </>
+          ) : bag.tooBig ? (
+            <>Jupiter can't route the whole bag in one sale, only smaller pieces, so the number above is the pool model. Selling in chunks is the only way out.</>
           ) : bag.noRoute ? (
             <>Jupiter found no route to sell this token right now. The number above is the pool model only.</>
           ) : bag.quoteUnavailable ? (

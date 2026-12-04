@@ -69,3 +69,16 @@ describe("sample wallet", () => {
     for (const b of s.bags) expect(b.exitUsd).toBeLessThanOrEqual(b.valueUsd + 1e-6);
   });
 });
+
+describe("bags too big to route at once", () => {
+  it("flags 'too big' when the full bag has no route but 5% does", async () => {
+    vi.stubGlobal("fetch", vi.fn(fakeFetch));
+    const cg = coingeckoClient({ apiKey: "test", fetchImpl: fakeFetch });
+    const quote = vi.fn(async (mint, raw) => (raw === "1000000000000000" ? { noRoutes: true } : { outUsd: 1000, route: ["x"] }));
+    const r = await analyzeWallet({ owner: OWNER, cg, rpcUrl: "https://rpc.test", quote });
+    const b = r.bags[0];
+    expect(b.tooBig).toBe(true);
+    expect(b.flags[0].id).toBe("toobig");
+    expect(b.quotedUsd).toBeNull(); // falls back to the pool model
+  });
+});

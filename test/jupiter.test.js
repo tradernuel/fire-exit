@@ -22,3 +22,10 @@ describe("Jupiter quotes", () => {
     expect(await quoteSellToUsdc("m", "1", { fetchImpl: f, retries: 1 })).toBeNull();
   });
 });
+
+describe("no route for the full size", () => {
+  it("reports noRoutes so the pipeline can test a smaller size", async () => {
+    const f = vi.fn(() => resp(400, { errorCode: "NO_ROUTES_FOUND" }));
+    expect(await quoteSellToUsdc("m", "1", { fetchImpl: f })).toEqual({ noRoutes: true });
+  });
+});
