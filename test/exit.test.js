@@ -124,3 +124,12 @@ describe("Coingecko parsing (real response shapes)", () => {
     expect(summarize([bag]).airUsd).toBeCloseTo(bag.airUsd, 6);
   });
 });
+
+describe("live-data fixes", () => {
+  it("treats mint authority on a listed (bridged/wrapped) token as a warning, not danger", () => {
+    const listed = riskFlags({ info: { mintAuthority: true, coingeckoId: "weth" }, depthUsd: 1e7 });
+    expect(listed.find((f) => f.id === "mint").level).toBe("warn");
+    const unlisted = riskFlags({ info: { mintAuthority: true }, depthUsd: 1e7 });
+    expect(unlisted.find((f) => f.id === "mint").level).toBe("danger");
+  });
+});

@@ -82,6 +82,8 @@ export default function BagDetail({ bag, canSell, onClose, notify }) {
             </>
           ) : bag.noRoute ? (
             <>Jupiter found no route to sell this token right now. The number above is the pool model only.</>
+          ) : bag.quoteUnavailable ? (
+            <>Couldn't get a live Jupiter quote this time, so this uses the pool model. Check again in a minute.</>
           ) : (
             <>Estimated from Coingecko pool reserves.</>
           )}

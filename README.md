@@ -52,7 +52,7 @@ Requirements: Node 20+.
 npm install
 cp .env.example .env      # add COINGECKO_API_KEY (the free hackathon Analyst key works)
 npm run dev               # site and API on http://localhost:5173
-npm test                  # 14 tests: exit maths, risk flags, Coingecko parsing, wallet pipeline
+npm test                  # 18 tests: exit maths, risk flags, Coingecko parsing, wallet pipeline
 ```
 
 With no API key, the site still runs the **sample wallet** (clearly labelled, illustrative numbers computed by the same maths) so you can see every screen.
