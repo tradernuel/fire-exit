@@ -2,7 +2,7 @@
 
 **What are your Solana bags really worth?** Fire Exit checks every token in a wallet against real liquidity, tells you what you'd actually get if you sold now, and plans the safest way out.
 
-Built for **Long Tail: a Coingecko API Hackathon on Solana** (Trading & Financial Markets track), 1–15 Dec 2026.
+Built for **Long Tail: a Coingecko API Hackathon on Solana** (Trading & Financial Markets track), 1–15 Dec 2026. New project: everything in this repo was built from 1 Dec onwards.
 
 ![Exit report](docs/report.png)
 

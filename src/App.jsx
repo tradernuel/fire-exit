@@ -165,16 +165,15 @@ export default function App() {
               {skippedText(report.skipped)} Checked {new Date(report.asOf).toLocaleString()} for{" "}
               {shortAddr(report.owner)}. Exit value uses a live Jupiter quote where one exists, otherwise the pool model.
             </p>
+            <p className="footnote">Data provided by <a href="https://www.coingecko.com/en/api?utm_source=fire-exit&utm_medium=referral" target="_blank" rel="noreferrer">CoinGecko</a>.</p>
           </>
         )}
       </main>
 
       <footer className="wrap foot">
         <p>
-          Price, pool, holder and security data by{" "}
-          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">
-            CoinGecko
-          </a>
+          Data provided by{" "}
+          <a href="https://www.coingecko.com/en/api?utm_source=fire-exit&utm_medium=referral" target="_blank" rel="noreferrer">CoinGecko</a>
           . Quotes and swaps by Jupiter. Fire Exit never holds your funds: you sign every sale in your own wallet. Not
           financial advice.
         </p>

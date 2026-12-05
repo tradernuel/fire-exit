@@ -87,7 +87,7 @@ export default function BagDetail({ bag, canSell, onClose, notify }) {
           ) : bag.quoteUnavailable ? (
             <>Couldn't get a live Jupiter quote this time, so this uses the pool model. Check again in a minute.</>
           ) : (
-            <>Estimated from Coingecko pool reserves.</>
+            <>Estimated from pool reserves. Data provided by <a href="https://www.coingecko.com/en/api?utm_source=fire-exit&utm_medium=referral" target="_blank" rel="noreferrer">CoinGecko</a>.</>
           )}
         </p>
 
